@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChocoVibe (หวานละมุน ช็อกโกแลต) - ช็อกโกแลตแท้ราคาเข้าถึงได้</title>
+  <!-- Google Fonts: Prompt & Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            choco: {
+              dark: '#3D2314',
+              medium: '#5C3A21',
+              light: '#8B5A2B',
+            },
+            cream: '#FDF8F5',
+            caramel: '#D49A42',
+            cta: {
+              DEFAULT: '#E66022',
+              hover: '#CC4E14'
+            }
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            body: ['Kanit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+      background-color: #FDF8F5;
+      color: #3D2314;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+    .chocolate-pattern {
+      background-image: radial-gradient(#D49A42 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-caramel selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-choco-dark/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-choco-dark text-caramel flex items-center justify-center font-heading font-bold text-xl shadow-sm">
+          C
+        </div>
+        <div>
+          <span class="font-heading font-bold text-lg text-choco-dark tracking-tight block leading-none">ChocoVibe</span>
+          <span class="text-xs text-choco-light">หวานละมุน ช็อกโกแลต</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-choco-medium">
+        <a href="#brands" class="hover:text-cta transition">รู้จัก 2 แบรนด์</a>
+        <a href="#products" class="hover:text-cta transition">เมนูช็อกโกแลต</a>
+        <a href="#compare" class="hover:text-cta transition">เปรียบเทียบรสชาติ</a>
+        <a href="#promo" class="hover:text-cta transition">โปรโมชั่นเซ็ตคู่</a>
+      </nav>
+
+      <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-choco-dark hover:bg-choco-medium text-white px-4 py-2 rounded-full text-sm font-medium transition shadow-sm cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-caramel" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span>ตะกร้า</span>
+        <span id="cart-badge" class="bg-cta text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24">
+    <div class="absolute inset-0 chocolate-pattern opacity-15 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 bg-caramel/15 border border-caramel/30 text-choco-dark px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-cta animate-pulse"></span>
+            รวม 2 แบรนด์ช็อกโกแลตคัดพิเศษ เริ่มต้นเพียง 35 บาท!
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-bold text-choco-dark leading-tight">
+            ความสุขรสช็อกโกแลตแท้ <br>
+            <span class="text-cta">ฟินได้ทุกวัน</span> ในราคาสบายกระเป๋า
+          </h1>
+          <p class="text-choco-medium text-base sm:text-lg max-w-lg mx-auto md:mx-0 font-light">
+            ไม่ว่าคุณจะเป็นสายเข้มละมุนระดับพรีเมียม หรือสายเคี้ยวเพลินกรุบกรอบ เราคัดสรร 2 แบรนด์คุณภาพมาเสิร์ฟให้ถึงบ้านในราคาเข้าถึงง่าย
+          </p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+            <a href="#products" class="bg-cta hover:bg-cta-hover text-white font-heading font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-cta/25 transition transform hover:-translate-y-0.5">
+              เลือกช้อปช็อกโกแลตเลย
+            </a>
+            <a href="#promo" class="bg-white hover:bg-choco-dark/5 text-choco-dark border border-choco-dark/15 font-heading font-medium px-6 py-3.5 rounded-full transition">
+              ดูเซ็ตสุดคุ้ม 129.-
+            </a>
+          </div>
+          <div class="pt-2 flex items-center justify-center md:justify-start gap-6 text-xs sm:text-sm text-choco-light">
+            <div class="flex items-center gap-1.5">
+              <span>❄️</span> ส่งควบคุมความเย็นไม่ละลาย
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>🚚</span> ส่งฟรีเมื่อครบ 299.-
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="relative">
+          <div class="bg-gradient-to-br from-choco-dark to-choco-medium rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-caramel/20 rounded-full blur-2xl"></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                <span class="text-xs bg-caramel text-choco-dark font-bold px-2.5 py-0.5 rounded-full">แบรนด์ที่ 1</span>
+                <div class="text-4xl my-3">🍫</div>
+                <h3 class="font-bold text-lg text-cream">Velvet Cocoa</h3>
+                <p class="text-xs text-cream/80 mt-1">สายเข้มนุ่มลึก ดาร์กช็อก & ทรัฟเฟิล เริ่ม 59.-</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10 mt-6">
+                <span class="text-xs bg-cta text-white font-bold px-2.5 py-0.5 rounded-full">แบรนด์ที่ 2</span>
+                <div class="text-4xl my-3">🍪</div>
+                <h3 class="font-bold text-lg text-cream">Choco Pop!</h3>
+                <p class="text-xs text-cream/80 mt-1">สายสนุกกรุบกรอบ อัลมอนด์ & เวเฟอร์ เริ่ม 35.-</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-sm">
+              <span class="text-cream/90">การันตีความอร่อยจากลูกค้ากว่า 5,000+ ออเดอร์</span>
+              <span class="text-caramel font-bold">★ 4.9/5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Spotlight Section -->
+  <section id="brands" class="py-14 bg-white border-y border-choco-dark/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-cta font-semibold text-sm tracking-wider uppercase">2 Brands, 2 Styles</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-choco-dark mt-1">เลือกสไตล์ช็อกโกแลตที่ใช่สำหรับคุณ</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Brand 1 -->
+        <div class="rounded-2xl p-6 sm:p-8 bg-cream border border-choco-dark/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-choco-dark text-caramel">สายเข้มละมุนระดับคาเฟ่</span>
+              <span class="text-sm font-semibold text-choco-medium">ราคา 59 - 79 บาท</span>
+            </div>
+            <h3 class="text-2xl font-bold text-choco-dark">1. Velvet Cocoa (เวลเวท โกโก้)</h3>
+            <p class="text-choco-medium text-sm sm:text-base mt-2 leading-relaxed">
+              ช็อกโกแลตคราฟต์ที่ใช้เมล็ดโกโก้แท้ 55% - 70% โดดเด่นด้วยเนื้อสัมผัสเนียนนุ่มละลายในปาก หวานน้อย เข้มข้น เหมาะสำหรับคนรักดาร์กช็อกโกแลตและทานคู่กับกาแฟยามบ่าย
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-choco-dark/10 flex items-center justify-between">
+            <span class="text-xs text-choco-light">จุดเด่น: โกโก้แท้ ไม่แต่งกลิ่นสังเคราะห์</span>
+            <button onclick="filterProducts('Velvet Cocoa'); document.getElementById('products').scrollIntoView();" class="text-sm font-semibold text-cta hover:underline cursor-pointer">
+              ดูสินค้าแบรนด์นี้ →
+            </button>
+          </div>
+        </div>
+
+        <!-- Brand 2 -->
+        <div class="rounded-2xl p-6 sm:p-8 bg-cream border border-choco-dark/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-cta text-white">สายกรุบกรอบเคี้ยวเพลิน</span>
+              <span class="text-sm font-semibold text-choco-medium">ราคา 35 - 55 บาท</span>
+            </div>
+            <h3 class="text-2xl font-bold text-choco-dark">2. Choco Pop! (ช็อกโก ป๊อป!)</h3>
+            <p class="text-choco-medium text-sm sm:text-base mt-2 leading-relaxed">
+              มิลค์ช็อกโกแลตหอมมัน ผสมผสานความสนุกของถั่วอัลมอนด์อบกรอบ เวเฟอร์ และสตรอว์เบอร์รีฟรีซดราย หวานกำลังดี พกพาง่าย เคี้ยวเพลินได้ทุกที่ทุกเวลาในราคาเบาๆ
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-choco-dark/10 flex items-center justify-between">
+            <span class="text-xs text-choco-light">จุดเด่น: เครื่องแน่น กรอบสนุก ทานได้ทุกวัย</span>
+            <button onclick="filterProducts('Choco Pop!'); document.getElementById('products').scrollIntoView();" class="text-sm font-semibold text-cta hover:underline cursor-pointer">
+              ดูสินค้าแบรนด์นี้ →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="products" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-cta font-semibold text-sm">Affordable Indulgence</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-choco-dark mt-1">เมนูช็อกโกแลตทั้งหมด (6 รสชาติ)</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="inline-flex bg-white p-1.5 rounded-full border border-choco-dark/10 shadow-sm self-start">
+          <button onclick="filterProducts('all')" id="btn-all" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-choco-dark text-white transition cursor-pointer">
+            ทั้งหมด (6)
+          </button>
+          <button onclick="filterProducts('Velvet Cocoa')" id="btn-velvet" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium text-choco-medium hover:text-choco-dark transition cursor-pointer">
+            Velvet Cocoa
+          </button>
+          <button onclick="filterProducts('Choco Pop!')" id="btn-pop" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium text-choco-medium hover:text-choco-dark transition cursor-pointer">
+            Choco Pop!
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Products will be rendered here via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table Section -->
+  <section id="compare" class="py-14 bg-white border-y border-choco-dark/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-choco-dark">ตารางเปรียบเทียบ 2 แบรนด์ เลือกแบบไหนดี?</h2>
+        <p class="text-choco-medium text-sm mt-1">เทียบให้เห็นชัดๆ ทั้งความเข้มข้น สัมผัส และช่วงราคา</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-choco-dark/15 shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-choco-dark text-white text-sm">
+              <th class="p-4 font-heading">หัวข้อเปรียบเทียบ</th>
+              <th class="p-4 font-heading text-caramel">Velvet Cocoa</th>
+              <th class="p-4 font-heading text-orange-300">Choco Pop!</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-choco-dark/10 text-sm bg-cream">
+            <tr>
+              <td class="p-4 font-semibold text-choco-dark">สไตล์รสชาติ</td>
+              <td class="p-4">เข้มข้น หอมโกโก้แท้ หวานน้อย</td>
+              <td class="p-4">หวานมันกลมกล่อม หอมนมและท็อปปิ้ง</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="p-4 font-semibold text-choco-dark">เนื้อสัมผัส</td>
+              <td class="p-4">เนียนนุ่ม ละลายในปาก</td>
+              <td class="p-4">กรุบกรอบ เคี้ยวสนุกทุกคำ</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-choco-dark">ช่วงราคา</td>
+              <td class="p-4 font-semibold text-choco-dark">59 – 79 บาท</td>
+              <td class="p-4 font-semibold text-cta">35 – 55 บาท</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="p-4 font-semibold text-choco-dark">เหมาะสำหรับ</td>
+              <td class="p-4">คนรักดาร์กช็อก ทานคู่กาแฟ/ชา</td>
+              <td class="p-4">ทานเล่นระหว่างวัน แชร์กับเพื่อน</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundle Promo Section -->
+  <section id="promo" class="py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="bg-gradient-to-r from-choco-dark via-choco-medium to-choco-dark rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 opacity-10 text-9xl pointer-events-none select-none">🍫</div>
+        <div class="grid md:grid-cols-3 gap-8 items-center relative z-10">
+          <div class="md:col-span-2 space-y-4">
+            <span class="inline-block bg-cta text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+              เซ็ตคู่สุดคุ้ม ขายดีอันดับ 1
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+              ลองให้ครบทั้ง 2 แบรนด์! <br>
+              <span class="text-caramel">เซ็ตคู่ดูโอ้ เพียง 129 บาท</span> <span class="text-base font-normal line-through text-white/60">(ปกติ 148.-)</span>
+            </h2>
+            <p class="text-cream/90 text-sm sm:text-base">
+              รับทันที <strong>Velvet Cocoa ดาร์กช็อก 70% (1 แท่ง)</strong> คู่กับ <strong>Choco Pop! อัลมอนด์ครันช์ (1 ห่อ)</strong> อร่อยครบทั้งสายเข้มและสายกรอบในเซ็ตเดียว
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 text-center">
+            <div class="text-sm text-cream/80">ราคาพิเศษเฉพาะหน้าเว็บ</div>
+            <div class="text-4xl font-heading font-bold text-caramel my-2">฿129</div>
+            <div class="text-xs text-green-300 mb-4">ประหยัดทันที 19 บาท</div>
+            <button onclick="addBundleToCart()" class="w-full bg-cta hover:bg-cta-hover text-white font-heading font-semibold py-3 px-4 rounded-xl shadow-lg transition cursor-pointer">
+              + เพิ่มเซ็ตคู่ลงตะกร้า
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-choco-dark text-cream/80 py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="font-heading font-bold text-white text-lg">ChocoVibe</span>
+        <span>• หวานละมุน ช็อกโกแลตแท้ราคาเข้าถึงได้</span>
+      </div>
+      <div class="text-xs text-cream/60">
+        จัดส่งทั่วประเทศด้วยรถควบคุมอุณหภูมิ | สอบถามเพิ่มเติม Line: @chocovibe
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-choco-dark text-white flex items-center justify-between">
+      <h3 class="font-heading font-bold text-lg flex items-center gap-2">
+        🛒 ตะกร้าช็อกโกแลตของคุณ
+      </h3>
+      <button onclick="toggleCart()" class="text-white/70 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+    </div>
+
+    <!-- Free Shipping Progress Bar -->
+    <div class="bg-caramel/15 px-5 py-3 border-b border-choco-dark/10 text-xs">
+      <p id="shipping-msg" class="text-choco-dark font-medium mb-1.5">ซื้อครบ 299 บาท รับสิทธิ์ส่งเย็นฟรี!</p>
+      <div class="w-full bg-choco-dark/10 rounded-full h-2 overflow-hidden">
+        <div id="shipping-bar" class="bg-cta h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Items injected by JS -->
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="p-5 bg-white border-t border-choco-dark/10 space-y-3">
+      <div class="flex justify-between text-sm text-choco-medium">
+        <span>ค่าจัดส่งควบคุมความเย็น</span>
+        <span id="cart-shipping" class="font-medium">฿40</span>
+      </div>
+      <div class="flex justify-between text-lg font-bold text-choco-dark">
+        <span>ยอดรวมทั้งหมด</span>
+        <span id="cart-total" class="text-cta">฿0</span>
+      </div>
+      <button onclick="checkout()" id="checkout-btn" disabled class="w-full bg-cta disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-cta-hover text-white font-heading font-semibold py-3.5 rounded-xl shadow transition cursor-pointer">
+        ยืนยันการสั่งซื้อ
+      </button>
+    </div>
+  </aside>
+
+  <!-- Order Success Modal -->
+  <div id="success-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl space-y-4">
+      <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+        ✓
+      </div>
+      <h3 class="text-2xl font-bold text-choco-dark">สั่งซื้อสำเร็จแล้ว!</h3>
+      <p class="text-sm text-choco-medium">
+        ขอบคุณที่อุดหนุน <strong>ChocoVibe</strong> เราได้รับออเดอร์ของคุณเรียบร้อยแล้ว เตรียมแพ็กช็อกโกแลตส่งเย็นให้ถึงมือคุณทันทีครับ
+      </p>
+      <button onclick="closeModal()" class="w-full bg-choco-dark hover:bg-choco-medium text-white font-heading font-semibold py-3 rounded-xl transition cursor-pointer">
+        ตกลง
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-choco-dark text-white text-sm px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    เพิ่มลงตะกร้าแล้ว!
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        brand: 'Velvet Cocoa',
+        name: 'ดาร์กช็อกโกแลต 70% บาร์',
+        desc: 'เข้มข้นถึงใจ หวานน้อย กลิ่นโกโก้คั่วหอมละมุน ขนาด 80g',
+        price: 59,
+        badge: 'ขายดี',
+        emoji: '🍫'
+      },
+      {
+        id: 2,
+        brand: 'Velvet Cocoa',
+        name: 'ซอฟต์ทรัฟเฟิล นามะช็อก',
+        desc: 'ช็อกโกแลตสดเนื้อนุ่มหนึบ โรยผงโกโก้แท้ ละลายในปาก (9 ชิ้น)',
+        price: 79,
+        badge: 'แนะนำ',
+        emoji: '🟫'
+      },
+      {
+        id: 3,
+        brand: 'Velvet Cocoa',
+        name: 'มิลค์ช็อกโกแลต เฮเซลนัท',
+        desc: 'ช็อกโกแลตนมเนื้อเนียน ผสานความหอมมันของเฮเซลนัทบดละเอียด',
+        price: 65,
+        badge: '',
+        emoji: '🌰'
+      },
+      {
+        id: 4,
+        brand: 'Choco Pop!',
+        name: 'อัลมอนด์ครันช์ ช็อกบอล',
+        desc: 'อัลมอนด์เต็มเมล็ดอบกรอบ เคลือบมิลค์ช็อกโกแลตหนาๆ เคี้ยวเพลิน',
+        price: 45,
+        badge: 'สุดคุ้ม',
+        emoji: '🥜'
+      },
+      {
+        id: 5,
+        brand: 'Choco Pop!',
+        name: 'เวเฟอร์ช็อกโกแลต สติ๊ก',
+        desc: 'เวเฟอร์กรอบ 4 ชั้น สอดไส้ครีมช็อกโกแลตเข้มข้น เคลือบช็อกเต็มแท่ง',
+        price: 35,
+        badge: 'ราคาเบาๆ',
+        emoji: '🍪'
+      },
+      {
+        id: 6,
+        brand: 'Choco Pop!',
+        name: 'สตรอว์เบอร์รี ช็อกโกไบท์',
+        desc: 'สตรอว์เบอร์รีฟรีซดรายทั้งลูก เปรี้ยวอมหวานตัดกับช็อกโกแลตลงตัว',
+        price: 55,
+        badge: 'ฮิตมาก',
+        emoji: '🍓'
+      }
+    ];
+
+    let cart = [];
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('product-grid');
+      const filtered = filter === 'all' ? products : products.filter(p => p.brand === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl border border-choco-dark/10 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${item.brand === 'Velvet Cocoa' ? 'bg-choco-dark text-caramel' : 'bg-orange-100 text-cta'}">
+                ${item.brand}
+              </span>
+              ${item.badge ? `<span class="text-xs font-bold text-cta bg-cta/10 px-2.5 py-0.5 rounded-full">${item.badge}</span>` : ''}
+            </div>
+            <div class="h-32 bg-cream rounded-xl flex items-center justify-center text-6xl mb-4 border border-choco-dark/5">
+              ${item.emoji}
+            </div>
+            <h3 class="font-bold text-lg text-choco-dark">${item.name}</h3>
+            <p class="text-sm text-choco-medium mt-1 font-light">${item.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-choco-dark/10 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-choco-light block">ราคาเพียง</span>
+              <span class="text-2xl font-heading font-bold text-choco-dark">฿${item.price}</span>
+            </div>
+            <button onclick="addToCart(${item.id})" class="bg-cta hover:bg-cta-hover text-white text-sm font-heading font-medium px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+              + ใส่ตะกร้า
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(brand) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-choco-dark', 'text-white');
+        btn.classList.add('text-choco-medium');
+      });
+
+      const activeBtn = brand === 'all' ? document.getElementById('btn-all')
+        : brand === 'Velvet Cocoa' ? document.getElementById('btn-velvet')
+        : document.getElementById('btn-pop');
+
+      activeBtn.classList.add('bg-choco-dark', 'text-white');
+      activeBtn.classList.remove('text-choco-medium');
+
+      renderProducts(brand);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`เพิ่ม "${product.name}" ลงตะกร้าแล้ว`);
+    }
+
+    function addBundleToCart() {
+      const bundleId = 99;
+      const existing = cart.find(item => item.id === bundleId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: bundleId,
+          brand: 'โปรโมชั่นเซ็ตคู่',
+          name: 'เซ็ตคู่ดูโอ้ (Velvet + Choco Pop!)',
+          price: 129,
+          emoji: '🎁',
+          qty: 1
+        });
+      }
+      updateCartUI();
+      toggleCart();
+    }
+
+    function changeQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index > -1) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const shippingEl = document.getElementById('cart-shipping');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const shippingMsg = document.getElementById('shipping-msg');
+      const shippingBar = document.getElementById('shipping-bar');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+
+      // Free shipping threshold: 299 THB
+      const threshold = 299;
+      const progress = Math.min((subtotal / threshold) * 100, 100);
+      shippingBar.style.width = `${progress}%`;
+
+      if (subtotal === 0) {
+        shippingMsg.textContent = 'ซื้อครบ 299 บาท รับสิทธิ์ส่งเย็นฟรี!';
+      } else if (subtotal >= threshold) {
+        shippingMsg.innerHTML = '🎉 <strong>ยินดีด้วย! คุณได้รับสิทธิ์ส่งเย็นฟรีแล้ว</strong>';
+      } else {
+        shippingMsg.innerHTML = `ซื้อเพิ่มอีก <strong>฿${threshold - subtotal}</strong> เพื่อรับสิทธิ์ส่งเย็นฟรี!`;
+      }
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 text-choco-light">
+            <div class="text-5xl mb-3">🍫</div>
+            <p>ยังไม่มีช็อกโกแลตในตะกร้าเลย</p>
+            <p class="text-xs mt-1">เลือกช้อปรสชาติที่ชอบได้เลยครับ!</p>
+          </div>
+        `;
+        shippingEl.textContent = '฿0';
+        totalEl.textContent = '฿0';
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      const shippingCost = subtotal >= threshold ? 0 : 40;
+      const grandTotal = subtotal + shippingCost;
+
+      shippingEl.textContent = shippingCost === 0 ? 'ฟรี!' : `฿${shippingCost}`;
+      totalEl.textContent = `฿${grandTotal}`;
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="bg-white p-3.5 rounded-xl border border-choco-dark/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-lg bg-cream flex items-center justify-center text-2xl shrink-0">
+              ${item.emoji}
+            </div>
+            <div>
+              <span class="text-[11px] font-semibold text-choco-light block">${item.brand}</span>
+              <h4 class="text-sm font-bold text-choco-dark leading-tight">${item.name}</h4>
+              <span class="text-sm font-semibold text-cta">฿${item.price * item.qty}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 bg-cream rounded-lg p-1 border border-choco-dark/10">
+            <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white text-choco-dark font-bold hover:bg-choco-dark hover:text-white transition cursor-pointer">-</button>
+            <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-white text-choco-dark font-bold hover:bg-choco-dark hover:text-white transition cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function checkout() {
+      toggleCart();
+      cart = [];
+      updateCartUI();
+      const modal = document.getElementById('success-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('success-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // Initialize
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
